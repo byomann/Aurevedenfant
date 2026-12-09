@@ -49,10 +49,17 @@ const TYPES={arrivee:['🚪','Arrivée',''],repas:['🍼','Repas','Quoi, quelle 
  activite:['🎨','Activité',''],obs:['📝','Note','Humeur, remarque…'],ramener:['🎒','À ramener','Couches, lait, rechange…'],
  depart:['👋','Départ',''],mot:['💌','Mot des parents',"Message pour l'assistante maternelle"]};
 const NANNY=Object.keys(TYPES).filter(k=>k!=='mot');
-let U,kids=[],kid=null,day=today(),entries=[],timer;
+let U,kids=[],kid=null,entries=[],timer;
+
 const $=s=>document.querySelector(s), app=$('#app');
 const p2=n=>String(n).padStart(2,'0');
-function today(){const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+
+function today(){
+  const d=new Date();
+  return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+}
+
+let day=today();
 function now(){const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())}
 function shift(s,n){const[y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d+n);return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
